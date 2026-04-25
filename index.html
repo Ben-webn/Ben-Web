@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ben-Web (BW) — Perfectionist Expert in Book Marketing. I turn unknown authors into unstoppable Amazon bestsellers.">
+    <meta name="keywords" content="book marketing, bestseller, amazon, author marketing, Ben-Web, BW">
+    <title>Ben-Web (BW) — Perfectionist Expert in Book Marketing</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* ===== PRELOADER ===== */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: #c8a45e;
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            animation: pulseGold 1.5s ease-in-out infinite;
+        }
+
+        .preloader-bar-container {
+            width: 200px;
+            height: 2px;
+            background: rgba(200, 164, 94, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .preloader-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #c8a45e, #f0d78c, #c8a45e);
+            border-radius: 10px;
+            animation: loadBar 2s ease-in-out forwards;
+        }
+
+        .preloader-tagline {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: rgba(200, 164, 94, 0.5);
+            margin-top: 20px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px rgba(200, 164, 94, 0.3); }
+            50% { opacity: 0.7; text-shadow: 0 0 40px rgba(200, 164, 94, 0.6); }
+        }
+
+        /* ===== CSS RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c8a45e;
+            --gold-light: #f0d78c;
+            --gold-dark: #a07a3a;
+            --black: #0a0a0a;
+            --black-light: #111111;
+            --black-medium: #1a1a1a;
+            --black-card: #141414;
+            --white: #ffffff;
+            --white-off: #f5f5f5;
+            --gray: #888888;
+            --gray-light: #cccccc;
+            --gray-dark: #333333;
+            --red: #8b0000;
+            --red-bright: #c0392b;
+            --green: #27ae60;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-light);
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 0;
+            box-shadow: 0 2px 30px rgba(200, 164, 94, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .nav-logo span {
+            color: var(--white);
+            font-weight: 400;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gray-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold) !important;
+            padding: 10px 25px !important;
+            font-size: 0.75rem !important;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--black) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Mobile Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .section-title .gold {
+            color: var(--gold);
+        }
+
+        .section-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--gray);
+            line-height: 1.8;
+            max-width: 700px;
+            font-style: italic;
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 30px 0;
+        }
+
+        /* ===== CTA BUTTONS ===== */
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(200, 164, 94, 0.4);
+        }
+
+        .cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 35px;
+            background: transparent;
+            color: var(--gold);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .cta-secondary:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(200, 164, 94, 0.3);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+
+        .hero-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.7) 50%, rgba(10,10,10,0.9) 100%);
+            z-index: 1;
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle 8s infinite;
+        }
+
+        @keyframes floatParticle {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.3; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding-right: 40px;
+        }
+
+        .hero-warning {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            background: rgba(139, 0, 0, 0.2);
+            border: 1px solid rgba(139, 0, 0, 0.4);
+            color: var(--red-bright);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: warningPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { border-color: rgba(139, 0, 0, 0.4); }
+            50% { border-color: rgba(192, 57, 43, 0.8); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: var(--white);
+        }
+
+        .hero-title .gold {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero-description {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.9;
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .hero-trust-bar {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .trust-item i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .hero-image-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-frame {
+            position: relative;
+            width: 420px;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .hero-image-frame::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+            z-index: 0;
+        }
+
+        .hero-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            filter: grayscale(30%) contrast(1.1);
+            transition: all 0.5s ease;
+        }
+
+        .hero-image-frame:hover img {
+            filter: grayscale(0%) contrast(1.05);
+            transform: scale(1.03);
+        }
+
+        .hero-image-badge {
+            position: absolute;
+            bottom: 30px;
+            left: -30px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 15px 25px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 3;
+            box-shadow: 0 10px 30px rgba(200, 164, 94, 0.4);
+        }
+
+        .hero-floating-text {
+            position: absolute;
+            top: 30px;
+            right: -20px;
+            writing-mode: vertical-lr;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.8rem;
+            color: rgba(200, 164, 94, 0.3);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            z-index: 3;
+        }
+
+        /* ===== EMAIL STANDARD RIBBON ===== */
+        .email-ribbon {
+            background: var(--gold);
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .email-ribbon-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            animation: scrollRibbon 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .email-ribbon-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes scrollRibbon {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ===== PERFECTIONIST STATEMENT ===== */
+        .perfectionist {
+            padding: 120px 0;
+            background: var(--black-light);
+            position: relative;
+        }
+
+        .perfectionist-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .perfectionist-intro {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: var(--gray);
+            line-height: 2;
+            margin-top: 25px;
+            font-style: italic;
+        }
+
+        .power-statements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .power-card {
+            background: var(--black-card);
+            border: 1px solid rgba(200, 164, 94, 0.1);
+            padding: 40px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .power-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.5s ease;
+        }
+
+        .power-card:hover {
+            border-color: rgba(200, 164, 94, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .power-card:hover::before {
+            height: 100%;
+        }
+
+        .power-card-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: rgba(200, 164, 94, 0.15);
+            margin-bottom: 15px;
+        }
+
+        .power-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .power-card-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-it-works {
+            padding: 120px 0;
+            background: var(--black);
+            position: relative;
+        }
+
+        .how-it-works-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 15%;
+            right: 15%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            z-index: 0;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--black-card);
+            border: 2px solid rgba(200, 164, 94, 0.2);
+            border-radius: 50%;
+            transition: all 0.5s ease;
+        }
+
+        .step-icon i {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+
+        .step-card:hover .step-icon {
+            border-color: var(--gold);
+            box-shadow: 0 0 40px rgba(200, 164, 94, 0.2);
+            transform: scale(1.05);
+        }
+
+        .step-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.85rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .step-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* ===== FEATURED AUTHORS ===== */
+        .featured-authors {
+            padding: 120px 0;
+            background: var(--black-light);
+            position: relative;
+        }
+
+        .featured-authors-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 80px;
+        }
+
+        .authors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .author-card {
+            background: var(--black-card);
+            border: 1px solid rgba(200, 164, 94, 0.1);
+            overflow: hidden;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .author-card:hover {
+            border-color: rgba(200, 164, 94, 0.4);
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .author-card-top {
+            position: relative;
+            padding: 40px 30px 20px;
+            text-align: center;
+        }
+
+        .author-photo-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(200, 164, 94, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        .author-card:hover .author-photo-container {
+            box-shadow: 0 10px 40px rgba(200, 164, 94, 0.4);
+            transform: scale(1.05);
+        }
+
+        .author-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .author-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(200, 164, 94, 0.1);
+            border: 1px solid rgba(200, 164, 94, 0.3);
+            padding: 5px 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .author-book-section {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .author-book-link {
+            display: block;
+            width: 160px;
+            height: 220px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.5s ease;
+            border: 2px solid rgba(200, 164, 94, 0.2);
+        }
+
+        .author-book-link:hover {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 20px 50px rgba(200, 164, 94, 0.3);
+            border-color: var(--gold);
+        }
+
+        .author-book-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-amazon {
+            text-align: center;
+            padding: 10px 0 5px;
+        }
+
+        .author-amazon a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border: 1px solid rgba(200, 164, 94, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .author-amazon a:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .amazon-logo-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .author-testimonial-section {
+            padding: 20px 30px;
+            border-top: 1px solid rgba(200, 164, 94, 0.1);
+        }
+
+        .author-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--gray-light);
+            line-height: 1.8;
+            font-style: italic;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--gold);
+        }
+
+        .author-contact {
+            padding: 20px 30px 30px;
+            text-align: center;
+        }
+
+        .author-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .author-email:hover {
+            color: var(--gold);
+        }
+
+        .author-email i {
+            color: var(--gold);
+        }
+
+        /* ===== BEN-WEB MANIFESTO SECTION ===== */
+        .manifesto {
+            padding: 120px 0;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .manifesto .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .manifesto-image {
+            position: relative;
+        }
+
+        .manifesto-image-frame {
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .manifesto-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%) contrast(1.1);
+            transition: filter 0.5s ease;
+        }
+
+        .manifesto-image-frame:hover img {
+            filter: grayscale(0%) contrast(1.05);
+        }
+
+        .manifesto-image-frame::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, var(--black), transparent);
+        }
+
+        .manifesto-quote-overlay {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            z-index: 2;
+            padding: 25px;
+            background: rgba(10, 10, 10, 0.8);
+            border-left: 3px solid var(--gold);
+        }
+
+        .manifesto-quote-overlay p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .manifesto-content {
+            padding: 20px 0;
+        }
+
+        .manifesto-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .manifesto-highlight {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            line-height: 1.6;
+            padding: 25px;
+            border-left: 3px solid var(--gold);
+            background: rgba(200, 164, 94, 0.05);
+            margin: 30px 0;
+        }
+
+        /* ===== FREE BLUEPRINT ===== */
+        .blueprint {
+            padding: 120px 0;
+            background: linear-gradient(135deg, var(--black-medium), var(--black));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blueprint::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(200, 164, 94, 0.05) 0%, transparent 70%);
+        }
+
+        .blueprint .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .blueprint-content-list {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .blueprint-content-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(200, 164, 94, 0.1);
+            font-size: 0.9rem;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .blueprint-content-list li:hover {
+            color: var(--white);
+            padding-left: 10px;
+        }
+
+        .blueprint-content-list li i {
+            color: var(--gold);
+            margin-top: 4px;
+            font-size: 0.8rem;
+        }
+
+        .blueprint-form {
+            background: var(--black-card);
+            border: 1px solid rgba(200, 164, 94, 0.2);
+            padding: 50px 40px;
+        }
+
+        .blueprint-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .blueprint-form p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(200, 164, 94, 0.2);
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(200, 164, 94, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(200, 164, 94, 0.4);
+        }
+
+        .form-privacy {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin-top: 15px;
+        }
+
+        .form-privacy i {
+            color: var(--gold);
+        }
+
+        /* ===== APPLICATION ===== */
+        .application {
+            padding: 120px 0;
+            background: var(--black-light);
+            position: relative;
+        }
+
+        .application-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .application-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .application-info {
+            padding: 20px 0;
+        }
+
+        .spot-counter {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 30px;
+            background: rgba(139, 0, 0, 0.15);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: spotPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes spotPulse {
+            0%, 100% { border-color: rgba(139, 0, 0, 0.3); }
+            50% { border-color: rgba(192, 57, 43, 0.6); }
+        }
+
+        .spot-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--red-bright);
+            border-radius: 50%;
+            animation: blink 1s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .spot-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--red-bright);
+        }
+
+        .application-steps {
+            list-style: none;
+        }
+
+        .application-steps li {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(200, 164, 94, 0.1);
+        }
+
+        .app-step-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            min-width: 40px;
+        }
+
+        .app-step-content h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .app-step-content p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .who-list {
+            margin: 30px 0;
+        }
+
+        .who-list h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .who-list ul {
+            list-style: none;
+        }
+
+        .who-list ul li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .who-list ul li i.fa-check {
+            color: var(--green);
+        }
+
+        .who-list ul li i.fa-xmark {
+            color: var(--red-bright);
+        }
+
+        .application-form-container {
+            background: var(--black-card);
+            border: 1px solid rgba(200, 164, 94, 0.15);
+            padding: 50px 40px;
+        }
+
+        .application-form-container h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .application-form-container > p {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        /* ===== GUARANTEE ===== */
+        .guarantee {
+            padding: 120px 0;
+            background: var(--black);
+            position: relative;
+        }
+
+        .guarantee-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+
+        .guarantee-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .guarantee-card {
+            background: var(--black-card);
+            border: 1px solid rgba(200, 164, 94, 0.1);
+            padding: 40px;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .guarantee-card:hover {
+            border-color: rgba(200, 164, 94, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .guarantee-card.full-width {
+            grid-column: span 2;
+        }
+
+        .guarantee-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .guarantee-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .guarantee-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* ===== FINAL CTA ===== */
+        .final-cta {
+            padding: 150px 0;
+            background: var(--black-light);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(200, 164, 94, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .final-cta .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 50px;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+
+        .choice-card {
+            padding: 40px;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .choice-card.dark {
+            background: rgba(139, 0, 0, 0.1);
+            border: 1px solid rgba(139, 0, 0, 0.2);
+        }
+
+        .choice-card.gold {
+            background: rgba(200, 164, 94, 0.1);
+            border: 1px solid rgba(200, 164, 94, 0.3);
+        }
+
+        .choice-card.gold:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 40px rgba(200, 164, 94, 0.2);
+        }
+
+        .choice-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .choice-card.dark .choice-label {
+            color: var(--red-bright);
+        }
+
+        .choice-card.gold .choice-label {
+            color: var(--gold);
+        }
+
+        .choice-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .choice-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .final-email-display {
+            margin-top: 40px;
+        }
+
+        .final-email-display a {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .final-email-display a:hover {
+            color: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        .final-signature {
+            margin-top: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        .final-signature strong {
+            color: var(--gold);
+            font-style: normal;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        /* ===== COMMUNICATION POLICY ===== */
+        .comm-policy {
+            padding: 60px 0;
+            background: var(--black-medium);
+            border-top: 1px solid rgba(200, 164, 94, 0.1);
+            border-bottom: 1px solid rgba(200, 164, 94, 0.1);
+        }
+
+        .comm-policy .container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .comm-policy-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+
+        .comm-policy-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .comm-policy-text p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 80px 0 30px;
+            background: var(--black);
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .footer-brand .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .footer-brand p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.8;
+            max-width: 400px;
+        }
+
+        .footer-email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .footer-email-link:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-nav h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav ul {
+            list-style: none;
+        }
+
+        .footer-nav ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-nav ul li a {
+            font-size: 0.85rem;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .footer-nav ul li a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(200, 164, 94, 0.1);
+            padding-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .footer-trust-badges {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .footer-trust-badges span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            color: var(--gray);
+        }
+
+        .footer-trust-badges span i {
+            color: var(--gold);
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(200, 164, 94, 0.4);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                padding-right: 0;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-cta-group {
+                justify-content: center;
+            }
+
+            .hero-trust-bar {
+                justify-content: center;
+            }
+
+            .hero-image-container {
+                order: -1;
+            }
+
+            .hero-image-frame {
+                width: 300px;
+                height: 380px;
+            }
+
+            .hero-image-badge {
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: -15px;
+            }
+
+            .hero-floating-text {
+                display: none;
+            }
+
+            .power-statements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+
+            .authors-grid {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .manifesto .container {
+                grid-template-columns: 1fr;
+            }
+
+            .manifesto-image-frame {
+                height: 400px;
+            }
+
+            .blueprint .container {
+                grid-template-columns: 1fr;
+            }
+
+            .application-content {
+                grid-template-columns: 1fr;
+            }
+
+            .guarantee-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .guarantee-card.full-width {
+                grid-column: span 1;
+            }
+
+            .choice-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+
+            .comm-policy .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                transition: right 0.5s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 6vw, 3rem);
+            }
+
+            .hero-trust-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: clamp(1.8rem, 5vw, 2.5rem);
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .power-card {
+                padding: 25px;
+            }
+
+            .blueprint-form {
+                padding: 30px 20px;
+            }
+
+            .application-form-container {
+                padding: 30px 20px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ===== SPECIAL ANIMATIONS ===== */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-up.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-left.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-right.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Counter animation */
+        .counter-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            padding: 80px 0;
+            background: var(--black-medium);
+            border-top: 1px solid rgba(200,164,94,0.1);
+            border-bottom: 1px solid rgba(200,164,94,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ===== IMAGE ERROR HANDLING ===== */
+        img.error-img {
+            background: var(--black-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Amazon icon styling */
+        .fab.fa-amazon {
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== PRELOADER ===== -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">BW</div>
+        <div class="preloader-bar-container">
+            <div class="preloader-bar"></div>
+        </div>
+        <div class="preloader-tagline">Perfectionist Expert</div>
+    </div>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#hero" class="nav-logo">BW <span>| Ben-Web</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" onclick="closeMenu()">Home</a></li>
+                <li><a href="#perfectionist" onclick="closeMenu()">About</a></li>
+                <li><a href="#how-it-works" onclick="closeMenu()">Process</a></li>
+                <li><a href="#featured-authors" onclick="closeMenu()">Authors</a></li>
+                <li><a href="#guarantee" onclick="closeMenu()">Guarantee</a></li>
+                <li><a href="#blueprint" onclick="closeMenu()">Blueprint</a></li>
+                <li><a href="#application" onclick="closeMenu()" class="nav-cta">Apply Now</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-bg-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-warning" data-aos="fade-down" data-aos-delay="400">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Serious Authors Only</span>
+                </div>
+                <h1 class="hero-title" data-aos="fade-up" data-aos-delay="500">
+                    If You Are Comfortable Being Unknown…
+                    <span class="gold">Close This Page Now.</span>
+                </h1>
+                <p class="hero-description" data-aos="fade-up" data-aos-delay="600">
+                    My name is Ben-Web. I am a Perfectionist Expert in Book Marketing. I turn serious authors into
+                    unstoppable, category-dominating, Amazon bestselling machines. Everything is handled via email —
+                    documented, accountable and precise. If you are ready to stop being invisible — send me one email.
+                    Everything changes from that moment forward.
+                </p>
+                <div class="hero-cta-group" data-aos="fade-up" data-aos-delay="700">
+                    <a href="mailto:mrbennox2@gmail.com?subject=I%20Am%20Ready%20To%20Become%20A%20Bestseller" class="cta-primary">
+                        <i class="fas fa-envelope"></i> Email Ben-Web Now
+                    </a>
+                    <a href="#featured-authors" class="cta-secondary">
+                        <i class="fas fa-trophy"></i> See Results
+                    </a>
+                </div>
+                <div class="hero-trust-bar" data-aos="fade-up" data-aos-delay="800">
+                    <div class="trust-item"><i class="fas fa-star"></i> Trusted by Authors Worldwide</div>
+                    <div class="trust-item"><i class="fas fa-trophy"></i> Amazon #1 Bestsellers Created</div>
+                    <div class="trust-item"><i class="fas fa-envelope"></i> 100% Email-Based</div>
+                    <div class="trust-item"><i class="fas fa-globe"></i> Multiple Continents Served</div>
+                </div>
+            </div>
+            <div class="hero-image-container" data-aos="fade-left" data-aos-delay="600">
+                <div class="hero-image-frame">
+                    <img src="ben-web.png" alt="Ben-Web — Perfectionist Expert in Book Marketing" loading="eager">
+                </div>
+                <div class="hero-image-badge">
+                    <i class="fas fa-crown"></i> &nbsp; PERFECTIONIST EXPERT
+                </div>
+                <div class="hero-floating-text">BEN-WEB • BOOK MARKETING</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EMAIL STANDARD RIBBON ===== -->
+    <div class="email-ribbon">
+        <div class="email-ribbon-content">
+            <span class="email-ribbon-item"><i class="fas fa-envelope"></i> All Communication Via Email</span>
+            <span class="email-ribbon-item"><i class="fas fa-file-alt"></i> Every Detail Documented</span>
+            <span class="email-ribbon-item"><i class="fas fa-shield-alt"></i> Full Accountability</span>
+            <span class="email-ribbon-item"><i class="fas fa-clock"></i> 48-Hour Response</span>
+            <span class="email-ribbon-item"><i class="fas fa-check-circle"></i> Zero Compromise</span>
+            <span class="email-ribbon-item"><i class="fas fa-envelope"></i> All Communication Via Email</span>
+            <span class="email-ribbon-item"><i class="fas fa-file-alt"></i> Every Detail Documented</span>
+            <span class="email-ribbon-item"><i class="fas fa-shield-alt"></i> Full Accountability</span>
+            <span class="email-ribbon-item"><i class="fas fa-clock"></i> 48-Hour Response</span>
+            <span class="email-ribbon-item"><i class="fas fa-check-circle"></i> Zero Compromise</span>
+        </div>
+    </div>
+
+    <!-- ===== STATS BAR ===== -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" id="stat1">3+</div>
+                    <div class="stat-label">Bestsellers Created</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Email Documented</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number">48h</div>
+                    <div class="stat-label">Response Time</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Compromises Made</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PERFECTIONIST STATEMENT ===== -->
+    <section class="perfectionist" id="perfectionist">
+        <div class="container">
+            <div class="perfectionist-header">
+                <span class="section-label" data-aos="fade-up">Who Is Ben-Web</span>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                    I Am Ben-Web. And I Do Things <span class="gold">Differently.</span>
+                </h2>
+                <div class="gold-divider" style="margin: 30px auto;" data-aos="fade-up" data-aos-delay="200"></div>
+                <p class="perfectionist-intro" data-aos="fade-up" data-aos-delay="300">
+                    There are thousands of book marketers in the world. Most of them are generalists. Most of them make
+                    promises they cannot keep. I am not most of them. I am Ben-Web — and I have built my entire reputation
+                    on one unbreakable standard: Perfection. Not as a buzzword. As a daily, non-negotiable, obsessive
+                    commitment to excellence.
+                </p>
+            </div>
+
+            <div class="power-statements-grid">
+                <div class="power-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="power-card-number">01</div>
+                    <h3 class="power-card-title">Your Book Is A Multi-Million Dollar Asset</h3>
+                    <p class="power-card-text">I treat every single book I touch as if it is worth millions of dollars. Because when the right marketing meets the right strategy — many of them become exactly that. I approach it like the most important launch of my career — every single time.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="power-card-number">02</div>
+                    <h3 class="power-card-title">I Do Not Guess. I Execute.</h3>
+                    <p class="power-card-text">There is no guessing in my process. No experimenting. No hoping. Every strategy I build is rooted in proven systems, real data and years of perfectionist-level experience. When I touch your book — the outcome is not a possibility. It is a plan.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="power-card-number">03</div>
+                    <h3 class="power-card-title">Everything Is In Writing. Always.</h3>
+                    <p class="power-card-text">Every conversation, every strategy, every update and every result is documented via email. No confusion. No broken promises. No misunderstandings. Everything is written, timestamped and accountable.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="power-card-number">04</div>
+                    <h3 class="power-card-title">Perfection Is My Only Language</h3>
+                    <p class="power-card-text">I do not know how to deliver average results. Every piece of copy I write, every campaign I design and every strategy I execute is held to an obsessive standard that most marketers simply cannot reach.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="power-card-number">05</div>
+                    <h3 class="power-card-title">I Have Done This Before. Repeatedly.</h3>
+                    <p class="power-card-text">Amazon #1 Bestsellers created. Authors who were completely unknown before they sent me one single email. Authors who are now recognized, celebrated and selling copies every single month.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="power-card-number">06</div>
+                    <h3 class="power-card-title">I Am Selective. On Purpose.</h3>
+                    <p class="power-card-text">I only accept a limited number of new authors per month. I refuse to dilute my attention or my perfectionism across too many projects. When I work with you — you have all of me. Every strategy. Every ounce of obsessive focus.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="700">
+                    <div class="power-card-number">07</div>
+                    <h3 class="power-card-title">Your Book Is Not A Template</h3>
+                    <p class="power-card-text">I do not have a cookie-cutter system. Every strategy I build is custom — built from scratch, tailored to your book, your genre, your audience and your specific goals. Your book is unique. Your marketing should be too.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="800">
+                    <div class="power-card-number">08</div>
+                    <h3 class="power-card-title">My Results Speak Louder Than Any Pitch</h3>
+                    <p class="power-card-text">I could spend thousands of words telling you how good I am. Instead I will show you the authors. I will show you the rankings. I will show you the documented results. The proof is already here.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="900">
+                    <div class="power-card-number">09</div>
+                    <h3 class="power-card-title">Authors From Around The World Trust Me</h3>
+                    <p class="power-card-text">From different countries, different genres and different backgrounds — authors have trusted me with their life's work. Their stories. Their legacies. That trust is the most valuable thing I have ever been given.</p>
+                </div>
+
+                <div class="power-card" data-aos="fade-up" data-aos-delay="1000">
+                    <div class="power-card-number">10</div>
+                    <h3 class="power-card-title">I Am Not A Marketer. I Am A Perfectionist Expert.</h3>
+                    <p class="power-card-text">The difference is everything. A marketer runs campaigns. A Perfectionist Expert engineers outcomes. I obsess over every detail until your book is not just selling — it is dominating.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="how-it-works-header">
+                <span class="section-label" data-aos="fade-up">The Process</span>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                    Three Steps. One Email. <span class="gold">One Bestseller.</span>
+                </h2>
+                <div class="gold-divider" style="margin: 30px auto;" data-aos="fade-up" data-aos-delay="200"></div>
+                <p class="section-subtitle" style="margin: 0 auto;" data-aos="fade-up" data-aos-delay="300">
+                    My process is designed to be simple for you and obsessively detailed behind the scenes. Here is exactly
+                    how we go from your first email to your #1 ranking.
+                </p>
+            </div>
+
+            <div class="steps-container">
+                <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="step-number">Step 01</div>
+                    <h3 class="step-title">You Send The First Email</h3>
+                    <p class="step-text">
+                        You simply send me one professional email introducing yourself, your book and your goals. Subject
+                        line: "I Am Ready To Become A Bestseller." Send it to mrbennox2@gmail.com. I read every single one
+                        personally.
+                    </p>
+                </div>
+
+                <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="step-number">Step 02</div>
+                    <h3 class="step-title">Custom Strategy Delivered</h3>
+                    <p class="step-text">
+                        Within 48 hours, I send you a detailed custom strategy document — a precision-built roadmap covering
+                        positioning, launch timeline, Amazon optimization, promotional plan and your path to #1. Everything
+                        in writing. Everything documented.
+                    </p>
+                </div>
+
+                <div class="step-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="step-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="step-number">Step 03</div>
+                    <h3 class="step-title">You Become A Bestseller</h3>
+                    <p class="step-text">
+                        Every update, milestone and result is communicated via email. You never wonder what is happening.
+                        We execute together until your book is exactly where it deserves to be: at the top.
+                    </p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;" data-aos="fade-up">
+                <a href="mailto:mrbennox2@gmail.com?subject=I%20Am%20Ready%20To%20Become%20A%20Bestseller" class="cta-primary">
+                    <i class="fas fa-envelope"></i> Start The Process — Email Ben-Web Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED AUTHORS ===== -->
+    <section class="featured-authors" id="featured-authors">
+        <div class="container">
+            <div class="featured-authors-header">
+                <span class="section-label" data-aos="fade-up">Documented Results</span>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                    Authors Who Trusted The Process. <span class="gold">Authors Who Now Dominate.</span>
+                </h2>
+                <div class="gold-divider" style="margin: 30px auto;" data-aos="fade-up" data-aos-delay="200"></div>
+                <p class="section-subtitle" style="margin: 0 auto;" data-aos="fade-up" data-aos-delay="300">
+                    These are not just testimonials. These are documented results of what happens when perfectionism meets
+                    a serious author. Every result below is real. Every story began with one email.
+                </p>
+            </div>
+
+            <div class="authors-grid">
+
+                <!-- AUTHOR 1 — Emma Brodie -->
+                <div class="author-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="author-card-top">
+                        <div class="author-photo-container">
+                            <img src="emma image.webp" alt="Emma Brodie — Featured Author">
+                        </div>
+                        <h3 class="author-name">Emma Brodie</h3>
+                        <div class="author-badge">
+                            <i class="fas fa-trophy"></i> Amazon Bestseller
+                        </div>
+                    </div>
+                    <div class="author-book-section">
+                        <a href="https://www.amazon.com/s?k=Emma+Brodie" target="_blank" rel="noopener noreferrer" class="author-book-link" title="View on Amazon">
+                            <img src="emma.jpg" alt="Emma Brodie Book">
+                        </a>
+                    </div>
+                    <div class="author-amazon">
+                        <a href="https://www.amazon.com/s?k=Emma+Brodie" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-amazon"></i> View on Amazon
+                        </a>
+                    </div>
+                    <div class="author-testimonial-section">
+                        <p class="author-quote">
+                            "Ben-Web did not just market my book — he transformed my entire author career. His perfectionism
+                            is unlike anything I have ever encountered. Every email was precise, powerful and delivered exactly
+                            what he promised. I could not have reached this level without him."
+                        </p>
+                    </div>
+                    <div class="author-contact">
+                        <a href="mailto:Mail.emmabrodie@protonmail.com" class="author-email">
+                            <i class="fas fa-envelope"></i> Mail.emmabrodie@protonmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AUTHOR 2 — H. D. Carlton -->
+                <div class="author-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="author-card-top">
+                        <div class="author-photo-container">
+                            <img src="hd image.webp" alt="H. D. Carlton — Featured Author">
+                        </div>
+                        <h3 class="author-name">H. D. Carlton</h3>
+                        <div class="author-badge">
+                            <i class="fas fa-trophy"></i> Amazon Bestseller
+                        </div>
+                    </div>
+                    <div class="author-book-section">
+                        <a href="https://www.amazon.com/s?k=H.D.+Carlton" target="_blank" rel="noopener noreferrer" class="author-book-link" title="View on Amazon">
+                            <img src="h.d.webp" alt="H. D. Carlton Book">
+                        </a>
+                    </div>
+                    <div class="author-amazon">
+                        <a href="https://www.amazon.com/s?k=H.D.+Carlton" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-amazon"></i> View on Amazon
+                        </a>
+                    </div>
+                    <div class="author-testimonial-section">
+                        <p class="author-quote">
+                            "What separates Ben-Web from every other marketer I have worked with is his obsession with
+                            documentation. Every strategy, every update, every result — all in writing. I always knew exactly
+                            what was happening with my book. And what was happening was extraordinary."
+                        </p>
+                    </div>
+                    <div class="author-contact">
+                        <a href="mailto:inf.H.Dcarlton@proton.me" class="author-email">
+                            <i class="fas fa-envelope"></i> inf.H.Dcarlton@proton.me
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AUTHOR 3 — Sheinelle Jones -->
+                <div class="author-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="author-card-top">
+                        <div class="author-photo-container">
+                            <img src="Sheinelle jone image.jfif" alt="Sheinelle Jones — Featured Author">
+                        </div>
+                        <h3 class="author-name">Sheinelle Jones</h3>
+                        <div class="author-badge">
+                            <i class="fas fa-trophy"></i> Amazon Bestseller
+                        </div>
+                    </div>
+                    <div class="author-book-section">
+                        <a href="https://www.amazon.com/s?k=Sheinelle+Jones" target="_blank" rel="noopener noreferrer" class="author-book-link" title="View on Amazon">
+                            <img src="Sheinelle jone.jpg" alt="Sheinelle Jones Book">
+                        </a>
+                    </div>
+                    <div class="author-amazon">
+                        <a href="https://www.amazon.com/s?k=Sheinelle+Jones" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-amazon"></i> View on Amazon
+                        </a>
+                    </div>
+                    <div class="author-testimonial-section">
+                        <p class="author-quote">
+                            "Ben-Web told me in his very first email exactly what he was going to do and exactly what the result
+                            would be. He delivered every single thing he promised — in writing, on time and beyond my
+                            expectations. This man is the real definition of a perfectionist expert."
+                        </p>
+                    </div>
+                    <div class="author-contact">
+                        <a href="mailto:Sheinellejone@proton.me" class="author-email">
+                            <i class="fas fa-envelope"></i> Sheinellejone@proton.me
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;" data-aos="fade-up">
+                <a href="mailto:mrbennox2@gmail.com?subject=I%20Want%20To%20Be%20A%20Featured%20Ben-Web%20Author" class="cta-primary">
+                    <i class="fas fa-crown"></i> Apply To Be A Featured Author
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MANIFESTO / ABOUT SECTION ===== -->
+    <section class="manifesto" id="manifesto">
+        <div class="container">
+            <div class="manifesto-image" data-aos="fade-right">
+                <div class="manifesto-image-frame">
+                    <img src="ben-web.png" alt="Ben-Web — The Perfectionist">
+                </div>
+                <div class="manifesto-quote-overlay">
+                    <p>"Your book is not the problem. The problem is that no one taught you how to make the world pay attention. That is exactly why I exist."</p>
+                </div>
+            </div>
+            <div class="manifesto-content">
+                <span class="section-label" data-aos="fade-up">The King's Letter</span>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                    An Open Letter To Every Author Who Has Ever Felt <span class="gold">Invisible.</span>
+                </h2>
+                <div class="gold-divider" data-aos="fade-up" data-aos-delay="200"></div>
+
+                <p class="manifesto-text" data-aos="fade-up" data-aos-delay="300">
+                    If you are reading this, there is a very good chance that you have poured months — or perhaps years —
+                    of your life into writing a book. You have sat alone in rooms, wrestled with ideas, rewritten chapters,
+                    doubted yourself and finally held a finished manuscript in your hands with one powerful thought:
+                    "This is ready. The world needs to read this."
+                </p>
+
+                <div class="manifesto-highlight" data-aos="fade-up" data-aos-delay="400">
+                    And then you put it out into the world — and the world barely noticed. Your book is not the problem.
+                    The problem is that no one taught you how to make the world pay attention.
+                </div>
+
+                <p class="manifesto-text" data-aos="fade-up" data-aos-delay="500">
+                    I did not stumble into book marketing. I was drawn to it by a deep obsession with the power of words
+                    and the mechanics of attention. Books are the most powerful objects in human civilization. A single book
+                    can change a life. A generation. But the most powerful books sit in obscurity — not because they are not
+                    extraordinary, but because their authors had no idea how to make the world pay attention.
+                </p>
+
+                <p class="manifesto-text" data-aos="fade-up" data-aos-delay="600">
+                    I do not take calls. Everything is handled via email. Calls are ephemeral — they happen, they end, and
+                    memories are imperfect. Email is permanent. Every word documented. Every commitment timestamped. This is
+                    not me being difficult. This is me protecting you. Total, documented accountability. Every single time.
+                </p>
+
+                <p class="manifesto-text" data-aos="fade-up" data-aos-delay="700">
+                    If something in you is saying: "This is different. This is real. This is the person who can do what they
+                    say they can do" — then you already know what to do. Send the email. I will be waiting.
+                </p>
+
+                <div data-aos="fade-up" data-aos-delay="800">
+                    <a href="mailto:mrbennox2@gmail.com?subject=I%20Am%20Ready%20To%20Become%20A%20Bestseller" class="cta-primary">
+                        <i class="fas fa-envelope"></i> I Am Ready — Email Ben-Web
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GUARANTEE ===== -->
+    <section class="guarantee" id="guarantee">
+        <div class="container">
+            <div class="guarantee-header">
+                <span class="section-label" data-aos="fade-up">The Promise</span>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                    The Ben-Web Guarantee. <span class="gold">Written In Stone.</span>
+                </h2>
+                <div class="gold-divider" style="margin: 30px auto;" data-aos="fade-up" data-aos-delay="200"></div>
+                <p class="section-subtitle" style="margin: 0 auto;" data-aos="fade-up" data-aos-delay="300">
+                    I back every guarantee with my name, my reputation and my written word — which, as every author who has
+                    worked with me knows, means everything.
+                </p>
+            </div>
+
+            <div class="guarantee-grid">
+                <div class="guarantee-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="guarantee-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>#1 Or Free Guarantee</h3>
+                    <p>If your book does not reach #1 in its Amazon category using my documented strategy — I continue
+                        working with you, completely free of charge, until it does. Documented in email before work begins.
+                        Binding. Real.</p>
+                </div>
+
+                <div class="guarantee-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="guarantee-icon"><i class="fas fa-file-signature"></i></div>
+                    <h3>Every Promise In Writing</h3>
+                    <p>Every strategy I commit to, every timeline I set and every result I project is put in writing via
+                        email before work begins. You have a documented record of every commitment. Always.</p>
+                </div>
+
+                <div class="guarantee-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="guarantee-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>48-Hour Response</h3>
+                    <p>Every single email you send during our working relationship receives a detailed, professional response
+                        within 48 hours. You will never be left wondering. Without exception.</p>
+                </div>
+
+                <div class="guarantee-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="guarantee-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Transparent Investment</h3>
+                    <p>All investment discussions happen personally via email — transparent, custom and documented. You will
+                        always know exactly what you are investing and what you receive. No hidden fees. Ever.</p>
+                </div>
+
+                <div class="guarantee-card full-width" data-aos="fade-up" data-aos-delay="500">
+                    <div class="guarantee-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Full Accountability — Good Or Bad</h3>
+                    <p>I do not only send you good news. I send you the truth — always, in writing. If something needs
+                        adjusting, I tell you immediately, explain why and present a documented solution. Full transparency.
+                        Full accountability. Always.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FREE BLUEPRINT ===== -->
+    <section class="blueprint" id="blueprint">
+        <div class="container">
+            <div class="blueprint-content" data-aos="fade-right">
+                <span class="section-label">Free Resource</span>
+                <h2 class="section-title">
+                    Get The Bestseller Blueprint — <span class="gold">Completely Free.</span>
+                </h2>
+                <div class="gold-divider"></div>
+                <p class="section-subtitle">
+                    A 27-page, obsessively detailed breakdown of the exact system used to turn unknown authors into #1
+                    Amazon Bestsellers. Completely free because when you read it — you will understand why my results are
+                    different.
+                </p>
+                <ul class="blueprint-content-list">
+                    <li><i class="fas fa-check"></i> The 7 Deadly Mistakes most authors make before they even launch</li>
+                    <li><i class="fas fa-check"></i> The Perfectionist Launch Formula — 90-day timeline breakdown</li>
+                    <li><i class="fas fa-check"></i> Amazon Category Domination — find and own your fastest path to #1</li>
+                    <li><i class="fas fa-check"></i> The Authority Stack — build credibility before launch day</li>
+                    <li><i class="fas fa-check"></i> The 72-Hour Sales Surge — email sequence that drives thousands of sales</li>
+                    <li><i class="fas fa-check"></i> The Post-Launch Power Play — what 99% of authors ignore</li>
+                    <li><i class="fas fa-check"></i> Real Case Study — full documented breakdown included</li>
+                </ul>
+            </div>
+            <div class="blueprint-form" data-aos="fade-left">
+                <h3>Download Your Free Blueprint</h3>
+                <p>Enter your details below and receive the Bestseller Blueprint in your inbox within 60 seconds.</p>
+                <form action="https://formspree.io/f/mlgazokw" method="POST">
+                    <input type="hidden" name="_subject" value="New Blueprint Download Request">
+                    <div class="form-group">
+                        <label for="blueprint-name">Your First Name</label>
+                        <input type="text" id="blueprint-name" name="name" placeholder="Enter your first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="blueprint-email">Your Email Address</label>
+                        <input type="email" id="blueprint-email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <button type="submit" class="form-submit">
+                        <i class="fas fa-download"></i> &nbsp; Send Me The Free Blueprint
+                    </button>
+                    <p class="form-privacy"><i class="fas fa-lock"></i> &nbsp; Your information is never sold or shared. Ever.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== APPLICATION ===== -->
+    <section class="application" id="application">
+        <div class="container">
+            <div class="application-header">
+                <span class="section-label" data-aos="fade-up">Apply Now</span>
+                <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">
+                    I Only Accept A Limited Number Of <span class="gold">New Authors Each Month.</span>
+                </h2>
+                <div class="gold-divider" style="margin: 30px auto;" data-aos="fade-up" data-aos-delay="200"></div>
+                <p class="section-subtitle" style="margin: 0 auto;" data-aos="fade-up" data-aos-delay="300">
+                    This is not a marketing tactic. This is a commitment to the authors I serve. When I work with you —
+                    you get all of me. Every strategy. Every obsessive detail.
+                </p>
+            </div>
+
+            <div class="application-content">
+                <div class="application-info" data-aos="fade-right">
+                    <div class="spot-counter">
+                        <div class="spot-dot"></div>
+                        <span class="spot-text">Author Spots This Month: Limited — Apply Now</span>
+                    </div>
+
+                    <ul class="application-steps">
+                        <li>
+                            <span class="app-step-num">01</span>
+                            <div class="app-step-content">
+                                <h4>Fill The Application Form</h4>
+                                <p>Complete the application form with your book details, goals and information. Every submission goes directly to Ben-Web's inbox.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="app-step-num">02</span>
+                            <div class="app-step-content">
+                                <h4>Ben-Web Reviews Personally</h4>
+                                <p>Every application is reviewed personally within 48 hours. No automated systems. No assistants. Ben-Web reads every word.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="app-step-num">03</span>
+                            <div class="app-step-content">
+                                <h4>Receive Your Response Via Email</h4>
+                                <p>You receive either a detailed acceptance with next steps and investment discussion — or a respectful, documented decline. All via email.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="who-list">
+                        <h4><i class="fas fa-check-circle" style="color: var(--green);"></i> &nbsp; This Is For You If:</h4>
+                        <ul>
+                            <li><i class="fas fa-check"></i> You have a completed or near-completed manuscript</li>
+                            <li><i class="fas fa-check"></i> You are serious about investing in your book's success</li>
+                            <li><i class="fas fa-check"></i> You value documentation and professional communication</li>
+                            <li><i class="fas fa-check"></i> You are ready to reach #1 in your Amazon category</li>
+                        </ul>
+                    </div>
+
+                    <div class="who-list">
+                        <h4><i class="fas fa-times-circle" style="color: var(--red-bright);"></i> &nbsp; This Is Not For You If:</h4>
+                        <ul>
+                            <li><i class="fas fa-xmark"></i> You are looking for the cheapest option</li>
+                            <li><i class="fas fa-xmark"></i> You want quick fixes without real strategy</li>
+                            <li><i class="fas fa-xmark"></i> You are not ready to communicate via email</li>
+                            <li><i class="fas fa-xmark"></i> You are not prepared to be part of the process</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="application-form-container" data-aos="fade-left">
+                    <h3>Author Application Form</h3>
+                    <p>Complete this form to apply. All submissions go directly to Ben-Web's inbox.</p>
+                    <form action="https://formspree.io/f/mlgazokw" method="POST">
+                        <input type="hidden" name="_subject" value="BW Author Application">
+                        <div class="form-group">
+                            <label for="app-name">Your Full Name</label>
+                            <input type="text" id="app-name" name="full_name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-email">Your Email Address</label>
+                            <input type="email" id="app-email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-country">Your Country</label>
+                            <input type="text" id="app-country" name="country" placeholder="Enter your country" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-title">Book Title</label>
+                            <input type="text" id="app-title" name="book_title" placeholder="Enter your book title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-genre">Genre / Category</label>
+                            <input type="text" id="app-genre" name="genre" placeholder="e.g., Self-Help, Fiction, Business" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-status">Publishing Status</label>
+                            <input type="text" id="app-status" name="publishing_status" placeholder="e.g., Unpublished, Self-Published" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-goal">Your Primary Goal</label>
+                            <input type="text" id="app-goal" name="goal" placeholder="e.g., Amazon #1, Sales Growth, Media Coverage" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-description">Describe Your Book (3-5 Sentences)</label>
+                            <textarea id="app-description" name="book_description" placeholder="Tell Ben-Web about your book..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-why">Why Are You Ready To Work With Ben-Web?</label>
+                            <textarea id="app-why" name="why_ready" placeholder="What makes you serious and committed?" required></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">
+                            <i class="fas fa-paper-plane"></i> &nbsp; Submit My Application
+                        </button>
+                        <p class="form-privacy"><i class="fas fa-shield-alt"></i> &nbsp; Reviewed personally by Ben-Web within 48 hours. All communication via email.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="final-cta" id="final-cta">
+        <div class="container">
+            <h2 class="final-cta-title" data-aos="fade-up">
+                Right Now, You Have Exactly <span class="gold">Two Choices.</span>
+            </h2>
+
+            <div class="choice-grid">
+                <div class="choice-card dark" data-aos="fade-up" data-aos-delay="200">
+                    <div class="choice-label">Choice A</div>
+                    <h3>You Close This Page.</h3>
+                    <p>You go back to what you were doing before. Your book stays where it is. Your ranking stays where it
+                        is. Your sales stay where they are. Nothing changes. Nothing grows. You remain unknown.</p>
+                </div>
+                <div class="choice-card gold" data-aos="fade-up" data-aos-delay="400">
+                    <div class="choice-label">Choice B</div>
+                    <h3>You Send One Email.</h3>
+                    <p>Within 48 hours Ben-Web responds with a custom strategy for your book. You begin the documented
+                        process that has turned author after author into an Amazon #1 Bestseller. Everything changes.
+                        Your legacy begins.</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="600">
+                <a href="mailto:mrbennox2@gmail.com?subject=I%20Am%20Ready%20To%20Become%20A%20Bestseller" class="cta-primary" style="font-size: 1rem; padding: 22px 50px;">
+                    <i class="fas fa-envelope"></i> Send The Email That Changes Everything
+                </a>
+            </div>
+
+            <div class="final-email-display" data-aos="fade-up" data-aos-delay="700">
+                <a href="mailto:mrbennox2@gmail.com">mrbennox2@gmail.com</a>
+            </div>
+
+            <div class="final-signature" data-aos="fade-up" data-aos-delay="800">
+                <p>"One email. One decision. One Perfectionist Expert who will not stop until your book is at the top."</p>
+                <p style="margin-top: 10px;">— <strong>Ben-Web (BW)</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COMMUNICATION POLICY ===== -->
+    <section class="comm-policy">
+        <div class="container">
+            <div class="comm-policy-icon" data-aos="fade-right">
+                <i class="fas fa-envelope-open-text"></i>
+            </div>
+            <div class="comm-policy-text" data-aos="fade-left">
+                <h3>📧 The Ben-Web Communication Standard</h3>
+                <p>All projects, conversations and investment discussions are handled exclusively via email to
+                    <a href="mailto:mrbennox2@gmail.com" style="color: var(--gold); font-weight: 600;">mrbennox2@gmail.com</a>.
+                    Everything documented. Everything accountable. Everything in writing. Always.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <h2>BEN-WEB</h2>
+                    <p class="tagline">"Perfectionist Expert in Book Marketing"</p>
+                    <p>I turn unknown authors into unstoppable, category-dominating Amazon Bestsellers. Via email. With zero
+                        compromise. Every detail documented. Every promise accountable.</p>
+                    <a href="mailto:mrbennox2@gmail.com" class="footer-email-link">
+                        <i class="fas fa-envelope"></i> mrbennox2@gmail.com
+                    </a>
+                </div>
+                <div class="footer-nav">
+                    <h4>Navigate</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#perfectionist">About BW</a></li>
+                        <li><a href="#how-it-works">Process</a></li>
+                        <li><a href="#featured-authors">Featured Authors</a></li>
+                        <li><a href="#guarantee">Guarantee</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav">
+                    <h4>Take Action</h4>
+                    <ul>
+                        <li><a href="#blueprint">Free Blueprint</a></li>
+                        <li><a href="#application">Apply Now</a></li>
+                        <li><a href="mailto:mrbennox2@gmail.com">Email Ben-Web</a></li>
+                        <li><a href="#manifesto">King's Letter</a></li>
+                        <li><a href="#featured-authors">Results</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ben-Web (BW). All Rights Reserved. All results featured are real and documented.
+                    Individual results may vary. All communication via email.</p>
+                <div class="footer-trust-badges">
+                    <span><i class="fas fa-shield-alt"></i> Secure</span>
+                    <span><i class="fas fa-file-alt"></i> Documented</span>
+                    <span><i class="fas fa-check-circle"></i> Accountable</span>
+                    <span><i class="fas fa-lock"></i> Professional</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- ===== AOS LIBRARY ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // ===== PRELOADER =====
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 2500);
+        });
+
+        // ===== AOS INIT =====
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 80,
+            delay: 0
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+            document.getElementById('hamburger').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('navLinks').classList.remove('active');
+            document.getElementById('hamburger').classList.remove('active');
+        }
+
+        // ===== PARTICLES GENERATOR =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+                particle.style.width = (Math.random() * 3 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ===== SCROLL REVEAL (Custom for elements without AOS) =====
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+            reveals.forEach(function (el) {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('revealed');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        // ===== SMOOTH SCROLL for all anchor links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== NAVBAR ACTIVE LINK HIGHLIGHT =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', function () {
+            let scrollY = window.pageYOffset;
+            sections.forEach(function (section) {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 150;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector('.nav-links a[href="#' + sectionId + '"]');
+                if (navLink) {
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        navLink.style.color = '#c8a45e';
+                    } else {
+                        navLink.style.color = '';
+                    }
+                }
+            });
+        });
+
+        // ===== FORM SUBMISSION FEEDBACK =====
+        document.querySelectorAll('form').forEach(function (form) {
+            form.addEventListener('submit', function (e) {
+                const btn = form.querySelector('.form-submit');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> &nbsp; Sending...';
+                btn.style.opacity = '0.7';
+                btn.disabled = true;
+
+                setTimeout(function () {
+                    btn.innerHTML = '<i class="fas fa-check"></i> &nbsp; Sent Successfully!';
+                    btn.style.background = 'linear-gradient(135deg, #27ae60, #1e8449)';
+                    btn.style.opacity = '1';
+
+                    setTimeout(function () {
+                        btn.innerHTML = originalText;
+                        btn.style.background = '';
+                        btn.disabled = false;
+                    }, 3000);
+                }, 2000);
+            });
+        });
+
+        // ===== IMAGE ERROR HANDLER =====
+        document.querySelectorAll('img').forEach(function (img) {
+            img.addEventListener('error', function () {
+                this.classList.add('error-img');
+                this.style.minHeight = '200px';
+                this.style.background = '#1a1a1a';
+                this.style.border = '1px solid rgba(200,164,94,0.2)';
+            });
+        });
+
+        // ===== TYPING EFFECT FOR HERO (Optional Enhancement) =====
+        // This adds subtle text animation to the hero section on load
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                const heroTitle = document.querySelector('.hero-title');
+                if (heroTitle) {
+                    heroTitle.style.opacity = '1';
+                }
+            }, 2800);
+        });
+    </script>
+</body>
+</html>
